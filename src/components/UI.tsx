@@ -66,7 +66,7 @@ export function Tile({
       transition={spring}
       onClick={() => { sfx.tap(); haptic(); onClick(); }}
       aria-label={label + (sub ? ". " + sub : "") + (locked ? ". Locked" : "")}
-      className={`glass lift group relative flex min-h-[9rem] flex-col items-center justify-center gap-2 overflow-hidden
+      className={`glass lift group relative flex min-h-[8rem] flex-col items-center justify-center gap-3 overflow-hidden
         rounded-[1.75rem] p-5 text-center ${locked ? "opacity-55 saturate-50" : ""}`}
     >
       <span
@@ -77,7 +77,6 @@ export function Tile({
         {icon ?? emoji}
       </span>
       <span className="text-[1.05rem] font-extrabold leading-tight tracking-[-0.01em]">{label}</span>
-      {sub && <span className="text-sm leading-snug text-ink-2">{sub}</span>}
     </motion.button>
   );
 }
@@ -120,7 +119,6 @@ export function WorldCard({
       <span className="relative mt-4 block">
         {badge && <span className="mb-1.5 inline-block rounded-full bg-white/25 px-2.5 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-[0.1em]">{badge}</span>}
         <span className={`block font-display font-bold leading-[1.05] ${size === "lg" ? "text-[1.7rem]" : "text-[1.3rem]"}`}>{label}</span>
-        {sub && <span className="mt-1 block text-[0.9rem] font-semibold leading-snug text-white/85">{sub}</span>}
       </span>
     </Tag>
   );
@@ -151,9 +149,7 @@ export function Shell({
           </Btn>
         </div>
       )}
-      <h1 className="text-center text-[2.1rem] leading-[1.08] sm:text-[2.5rem]">{title}</h1>
-      {subtitle && <p className="mx-auto mt-2 mb-6 max-w-xl text-center text-[1.02rem] text-ink-2">{subtitle}</p>}
-      {!subtitle && <div className="mb-6" />}
+      <h1 className="mb-6 text-center text-[2.1rem] leading-[1.08] sm:text-[2.5rem]">{title}</h1>
       {children}
     </motion.div>
   );

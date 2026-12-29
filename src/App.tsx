@@ -21,6 +21,7 @@ import Puzzles from "./screens/Puzzles";
 import ColourLab from "./screens/ColourLab";
 import ArtStudio from "./screens/ArtStudio";
 import Languages from "./screens/Languages";
+import Science from "./screens/Science";
 import { ParentGate, ParentDashboard } from "./screens/Parent";
 
 export default function App() {
@@ -53,8 +54,10 @@ export default function App() {
 
   const showChrome = profile && screen.name !== "profiles";
 
+  // The home screen is pinned to exactly one viewport so it never scrolls;
+  // every other screen uses the natural, scrollable page height.
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex flex-col ${screen.name === "home" ? "h-dvh overflow-hidden" : "min-h-dvh"}`}>
       {/* Decorative backdrop: slow colour clouds on warm paper */}
       <div className="backdrop" aria-hidden><i /><b /></div>
 
@@ -251,6 +254,7 @@ function ScreenView({ screen, go }: { screen: Screen; go: (s: Screen) => void })
     case "colourlab": return <ColourLab onExit={home} />;
     case "art": return <ArtStudio onExit={home} />;
     case "languages": return <Languages onExit={home} />;
+    case "science": return <Science onExit={home} />;
     case "rewards": return <Rewards go={go} />;
     case "parent-gate": return <ParentGate onPass={() => go({ name: "parent" })} onBack={home} />;
     case "parent": return <ParentDashboard onExit={home} />;
@@ -272,6 +276,7 @@ function Rewards({ go }: { go: (s: Screen) => void }) {
     ["✅ Activities finished", activities],
     ["📖 Reading & stories", sumBy(profile.done, ["reading", "story"])],
     ["🔢 Maths practised", sumBy(profile.done, ["math"])],
+    ["🔬 Science explored", sumBy(profile.done, ["science"])],
     ["♟️ Chess wins & puzzles", sumBy(profile.done, ["chess"])]
   ];
   return (

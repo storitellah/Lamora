@@ -76,8 +76,7 @@ export default function Welcome({ go }: { go: (s: Screen) => void }) {
           ))}
         </div>
 
-        <motion.p variants={rise} initial="hidden" animate="show" className="eyebrow">Learn · Play · Grow — ages 4 to 10</motion.p>
-        <motion.h1 variants={rise} custom={1} initial="hidden" animate="show"
+        <motion.h1 variants={rise} initial="hidden" animate="show"
           className="mx-auto mt-3 max-w-3xl text-[2.7rem] leading-[1.02] sm:text-[4.2rem]">
           Big adventures for{" "}
           <span className="relative whitespace-nowrap">
@@ -88,13 +87,9 @@ export default function Welcome({ go }: { go: (s: Screen) => void }) {
             </svg>
           </span>
         </motion.h1>
-        <motion.p variants={rise} custom={2} initial="hidden" animate="show"
-          className="mx-auto mt-5 max-w-xl text-lg text-ink-2">
-          Reading, maths, languages, art and puzzles in one calm, beautiful place — with no ads, no accounts and nothing to buy.
-        </motion.p>
 
         {/* ---- Profile picker: the one thing a child needs ---- */}
-        <motion.section variants={rise} custom={3} initial="hidden" animate="show" aria-labelledby="who"
+        <motion.section variants={rise} custom={2} initial="hidden" animate="show" aria-labelledby="who"
           className="glass-heavy relative mx-auto mt-9 max-w-3xl rounded-[2.25rem] p-6 sm:p-8">
           <h2 id="who" className="text-2xl sm:text-[1.9rem]">Who's playing today?</h2>
           <div className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
@@ -133,16 +128,12 @@ export default function Welcome({ go }: { go: (s: Screen) => void }) {
       {/* ---- Worlds ---- */}
       <section id="worlds" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-12" aria-labelledby="worlds-h">
         <Reveal>
-          <p className="eyebrow text-center">What's inside</p>
-          <h2 id="worlds-h" className="mx-auto mt-2 max-w-2xl text-center text-[2rem] leading-[1.08] sm:text-[2.7rem]">Twelve worlds. One calm place.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-ink-2">
-            Every world is a different colour, so children find their way by sight long before they can read the labels.
-          </p>
+          <h2 id="worlds-h" className="mx-auto max-w-2xl text-center text-[2rem] leading-[1.08] sm:text-[2.7rem]">Explore the worlds</h2>
         </Reveal>
         <div className="mt-9 grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {WORLDS.map((w, i) => (
             <Reveal key={w.id} i={i % 4}>
-              <WorldCard label={w.label} sub={w.sub} icon={w.icon} gradient={w.gradient} onClick={toTop} />
+              <WorldCard label={w.label} icon={w.icon} gradient={w.gradient} onClick={toTop} />
             </Reveal>
           ))}
         </div>
@@ -151,8 +142,7 @@ export default function Welcome({ go }: { go: (s: Screen) => void }) {
       {/* ---- For grown-ups ---- */}
       <section className="mx-auto max-w-6xl px-5 py-12" aria-labelledby="grownups-h">
         <Reveal>
-          <p className="eyebrow text-center">For grown-ups</p>
-          <h2 id="grownups-h" className="mx-auto mt-2 max-w-2xl text-center text-[2rem] leading-[1.08] sm:text-[2.7rem]">Screen time you can feel good about.</h2>
+          <h2 id="grownups-h" className="mx-auto max-w-2xl text-center text-[2rem] leading-[1.08] sm:text-[2.7rem]">Screen time you can feel good about.</h2>
         </Reveal>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {[
@@ -172,7 +162,7 @@ export default function Welcome({ go }: { go: (s: Screen) => void }) {
 
         <Reveal>
           <dl className="mt-4 grid grid-cols-2 gap-4 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white md:grid-cols-4">
-            {[["0", "adverts, ever"], ["0", "accounts or sign-ups"], ["100%", "works offline"], ["12", "worlds to explore"]].map(([n, l]) => (
+            {[["0", "adverts, ever"], ["0", "accounts or sign-ups"], ["100%", "works offline"], ["13", "worlds to explore"]].map(([n, l]) => (
               <div key={l} className="text-center">
                 <dt className="sr-only">{l}</dt>
                 <dd className="font-display text-[2.6rem] font-bold leading-none text-[#ffd166]">{n}</dd>
