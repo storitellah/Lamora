@@ -30,7 +30,7 @@ export const WORLDS: World[] = [
   { id: "math", label: "Maths Journey", short: "Maths", sub: "Count, add & multiply", screen: { name: "math" }, icon: <Calculator />, gradient: g("#22cfa0", "#078a78"), group: "learn" },
   { id: "workbooks", label: "Workbooks", sub: "Write, trace & colour", screen: { name: "workbooks" }, icon: <NotebookPen />, gradient: g("#ff8a5c", "#f2386f"), group: "learn" },
   { id: "languages", label: "Languages", sub: "Português & Kiswahili", screen: { name: "languages" }, icon: <Languages />, gradient: g("#1cc4b0", "#1c74dd"), group: "learn" },
-  { id: "science", label: "Science Lab", short: "Science", sub: "Try safe experiments", screen: { name: "science" }, icon: <FlaskConical />, gradient: g("#7ed957", "#149e6a"), group: "learn" },
+  { id: "science", label: "Science Lab", short: "Science", sub: "Try safe experiments", screen: { name: "science" }, icon: <FlaskConical />, gradient: g("#cf8a48", "#74380f"), group: "learn" },
 
   { id: "art", label: "Art Studio", sub: "Draw, paint & save", screen: { name: "art" }, icon: <Brush />, gradient: g("#ff6aa6", "#a544dc"), group: "create" },
   { id: "colourlab", label: "Colour Lab", sub: "Mix & learn colours", screen: { name: "colourlab" }, icon: <Palette />, gradient: g("#ffbe3b", "#ff5c6c"), group: "create" },

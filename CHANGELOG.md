@@ -5,6 +5,13 @@ All notable changes to Lamora are documented here.
 ## [Unreleased]
 
 ### Changed
+- **Welcome and Home each fit one screen, with no scrolling**, from a 320 px phone to a desktop, held either way, with up to six children. Text for adults (privacy, limits, curriculum, installing) moved from the welcome page to a new **Grown-ups** page.
+- Science Lab is now copper, so it no longer looks like the green Maths tile.
+
+### Fixed
+- The parent PIN screen again says when to retype a new PIN and when a PIN is wrong.
+
+### Changed
 - **Complete visual redesign ("storybook daylight").**
   - New design system: warm paper background with slow colour clouds, deep ink text, crisp layered cards, and a colour "world" for each of the twelve pathways. Headlines are set in Fraunces and text in Nunito; both fonts are bundled and precached, so there are still no network font requests.
   - **Welcome page** rebuilt as a landing page: a headline hero, a large "Who's playing today?" picker, trust badges, the twelve worlds, a grown-ups section (privacy, limits, curriculum), install instructions and the dedication.

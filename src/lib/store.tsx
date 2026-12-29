@@ -54,6 +54,7 @@ export interface AppState {
  *  and inside standalone PWAs without history quirks. */
 export type Screen =
   | { name: "profiles" }
+  | { name: "about" }
   | { name: "home" }
   | { name: "reading" } | { name: "math" } | { name: "trivia" } | { name: "workbooks" } | { name: "puzzles" } | { name: "colourlab" } | { name: "art" } | { name: "languages" } | { name: "science" }
   | { name: "games" } | { name: "chess" } | { name: "dreamcards" }

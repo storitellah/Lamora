@@ -93,7 +93,8 @@ export function ParentGate({ onPass, onBack }: { onPass: () => void; onBack: () 
   }} />;
 
   return (
-    <Shell title={creating ? "Create a parent PIN" : "Parent PIN"} subtitle={msg} onBack={onBack}>
+    <Shell title={creating ? "Create a parent PIN" : "Parent PIN"} onBack={onBack}>
+      <p role="status" className="mb-4 text-center font-semibold">{msg}</p>
       <div aria-live="polite" className="mb-6 text-center text-3xl tracking-[0.8rem]">
         {"●".repeat(entered.length)}{"○".repeat(4 - entered.length)}
       </div>

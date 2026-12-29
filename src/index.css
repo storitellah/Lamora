@@ -33,6 +33,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* A phone held sideways: wide, with very little height. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
 @theme {
   --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, system-ui, sans-serif;
@@ -186,6 +189,28 @@ p { text-wrap: pretty; }
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   animation: var(--animate-shine);
   pointer-events: none;
+}
+
+/* "Who's playing?" — faces are sized from the space there is, both ways.
+   --n is the number of children (1–6), --rows the rows needed at 3 across. */
+.picker-grid {
+  --cols: min(var(--n), 3);
+  --r: var(--rows);
+  --room: 24dvh;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 9.5rem));
+  justify-content: center;
+  gap: clamp(0.5rem, 1.8dvh, 1.25rem) clamp(0.5rem, 2vw, 1.5rem);
+}
+.picker-face {
+  --face: clamp(3.4rem, min(23vw, var(--room) / var(--r)), 8rem);
+  width: var(--face);
+  height: var(--face);
+  font-size: calc(var(--face) * 0.52);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .picker-grid { --room: 28dvh; }
+  .picker-face { --face: clamp(2.75rem, min(12vw, var(--room) / var(--r)), 7rem); }
 }
 
 /* Form controls pick up the brand */
