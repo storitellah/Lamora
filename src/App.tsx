@@ -9,6 +9,7 @@ import { useStore, Screen } from "./lib/store";
 import { Btn, Shell, ToastHost, toast } from "./components/UI";
 import { sfx, speak, stopSpeaking, haptic } from "./lib/audio";
 import Welcome from "./screens/Welcome";
+import GrownUps from "./screens/GrownUps";
 import HomeScreen from "./screens/Home";
 import Reading from "./screens/Reading";
 import MathScreen from "./screens/Math";
@@ -21,6 +22,7 @@ import Puzzles from "./screens/Puzzles";
 import ColourLab from "./screens/ColourLab";
 import ArtStudio from "./screens/ArtStudio";
 import Languages from "./screens/Languages";
+import Science from "./screens/Science";
 import { ParentGate, ParentDashboard } from "./screens/Parent";
 
 export default function App() {
@@ -34,7 +36,7 @@ export default function App() {
   useEffect(() => {
     const t = window.setInterval(() => {
       if (!profile || document.hidden) return;
-      if (["profiles", "parent", "parent-gate", "break"].includes(screen.name)) return;
+      if (["profiles", "about", "parent", "parent-gate", "break"].includes(screen.name)) return;
       dispatch({ type: "tickUsage", seconds: 1 });
       const rem = remainingSeconds - 1;
       if (rem <= 300 && !warned.current.five) {
@@ -51,10 +53,14 @@ export default function App() {
     return () => clearInterval(t);
   });
 
-  const showChrome = profile && screen.name !== "profiles";
+  const showChrome = profile && screen.name !== "profiles" && screen.name !== "about";
+  const oneScreen = screen.name === "home" || screen.name === "profiles";
 
+  // Welcome and home are each sized to exactly one viewport. If a device is
+  // too small even for that (or text is enlarged), <main> can still scroll, so
+  // a button is never cut off and unreachable. Other screens scroll normally.
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex flex-col ${oneScreen ? "h-dvh overflow-hidden" : "min-h-dvh"}`}>
       {/* Decorative backdrop: slow colour clouds on warm paper */}
       <div className="backdrop" aria-hidden><i /><b /></div>
 
@@ -63,17 +69,17 @@ export default function App() {
       {/* Screens remount on name change (key), so each Shell plays its own
           entrance. No AnimatePresence here: exit-waiting on plain
           (non-motion) children can wedge navigation. */}
-      <main id="main" className={`flex-1 ${screen.name === "profiles" ? "" : "pt-4"}`} tabIndex={-1}>
+      <main
+        id="main"
+        className={`flex-1 ${screen.name === "profiles" ? "" : "pt-3 sm:pt-4 short:pt-1"} ${
+          oneScreen ? "min-h-0 overflow-y-auto overflow-x-hidden" : ""} ${
+          screen.name === "home" ? "flex flex-col items-center" : ""
+        }`}
+        tabIndex={-1}
+      >
         <ScreenView key={screen.name} screen={screen} go={go} />
       </main>
 
-      {/* Footer dedication — visible on the welcome page and home */}
-      {(screen.name === "profiles" || screen.name === "home") && (
-        <footer className="px-5 pb-8 pt-8 text-center">
-          <p className="font-display text-lg italic text-ink-2">Made for Luna, Lara, Arica and all their friends.</p>
-          <p className="mt-1 text-xs font-semibold text-ink-2/70">No ads · No tracking · Everything stays on this device</p>
-        </footer>
-      )}
       <ToastHost />
     </div>
   );
@@ -85,7 +91,7 @@ function TopBar({ screen, go }: { screen: Screen; go: (s: Screen) => void }) {
   const { state, dispatch, profile, remainingSeconds } = useStore();
   const mins = Math.ceil(remainingSeconds / 60);
 
-  const chip = "grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_1px_2px_rgba(23,21,59,.08),0_4px_12px_-4px_rgba(23,21,59,.18)] ring-1 ring-ink/5";
+  const chip = "grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_2px_rgba(23,21,59,.08),0_4px_12px_-4px_rgba(23,21,59,.18)] ring-1 ring-ink/5";
   return (
     <header className="sticky top-0 z-40 px-2.5 pb-1 sm:px-4"
       style={{ paddingTop: "max(0.6rem, env(safe-area-inset-top))" }}>
@@ -103,10 +109,10 @@ function TopBar({ screen, go }: { screen: Screen; go: (s: Screen) => void }) {
           <button
             onClick={() => go({ name: "rewards" })}
             aria-label={`${profile.name}. ${profile.totalStars} stars. View rewards`}
-            className="flex min-h-11 min-w-0 shrink items-center gap-1.5 rounded-full bg-white px-3 shadow-[0_1px_2px_rgba(23,21,59,.08),0_4px_12px_-4px_rgba(23,21,59,.18)] ring-1 ring-ink/5 sm:gap-2 sm:px-4"
+            className="flex min-h-11 min-w-11 shrink items-center justify-center gap-1.5 rounded-full bg-white px-3 shadow-[0_1px_2px_rgba(23,21,59,.08),0_4px_12px_-4px_rgba(23,21,59,.18)] ring-1 ring-ink/5 sm:gap-2 sm:px-4"
           >
             <span className="text-xl" aria-hidden>{profile.avatar}</span>
-            <span className="max-w-16 truncate font-extrabold sm:max-w-none">{profile.name}</span>
+            <span className="max-w-16 truncate font-extrabold max-[359px]:sr-only sm:max-w-none">{profile.name}</span>
             <span className="whitespace-nowrap rounded-full bg-sun/25 px-2 py-0.5 text-sm font-extrabold text-ink max-[419px]:hidden">
               ⭐ {profile.totalStars}
             </span>
@@ -230,6 +236,7 @@ function ScreenView({ screen, go }: { screen: Screen; go: (s: Screen) => void })
   const home = () => go({ name: "home" });
   switch (screen.name) {
     case "profiles": return <Welcome go={go} />;
+    case "about": return <GrownUps onBack={() => go({ name: "profiles" })} />;
     case "home": return <HomeScreen go={go} />;
     case "reading": return <Reading onExit={home} />;
     case "math": return <MathScreen onExit={home} />;
@@ -242,6 +249,7 @@ function ScreenView({ screen, go }: { screen: Screen; go: (s: Screen) => void })
     case "colourlab": return <ColourLab onExit={home} />;
     case "art": return <ArtStudio onExit={home} />;
     case "languages": return <Languages onExit={home} />;
+    case "science": return <Science onExit={home} />;
     case "rewards": return <Rewards go={go} />;
     case "parent-gate": return <ParentGate onPass={() => go({ name: "parent" })} onBack={home} />;
     case "parent": return <ParentDashboard onExit={home} />;
@@ -263,6 +271,7 @@ function Rewards({ go }: { go: (s: Screen) => void }) {
     ["✅ Activities finished", activities],
     ["📖 Reading & stories", sumBy(profile.done, ["reading", "story"])],
     ["🔢 Maths practised", sumBy(profile.done, ["math"])],
+    ["🔬 Science explored", sumBy(profile.done, ["science"])],
     ["♟️ Chess wins & puzzles", sumBy(profile.done, ["chess"])]
   ];
   return (

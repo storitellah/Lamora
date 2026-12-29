@@ -108,10 +108,9 @@ export default function Workbooks({ onExit }: { onExit: () => void }) {
         {showPlan && (
           <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
             className="glass mt-4 rounded-[1.75rem] p-6">
-            <p className="mb-1 text-sm font-bold uppercase tracking-wide text-ink-2">
-              Aligned to {stage.cambridge}
+            <p className="mb-4 font-bold">
+              Aligned to {stage.cambridge} · ages {stage.ages[0]}–{stage.ages[1]}
             </p>
-            <p className="mb-4 text-sm text-ink-2">Typical ages {stage.ages[0]}–{stage.ages[1]}</p>
             <div className="grid gap-5 sm:grid-cols-2">
               {stage.strands.map((st, i) => (
                 <div key={i}>

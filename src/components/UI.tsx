@@ -66,7 +66,7 @@ export function Tile({
       transition={spring}
       onClick={() => { sfx.tap(); haptic(); onClick(); }}
       aria-label={label + (sub ? ". " + sub : "") + (locked ? ". Locked" : "")}
-      className={`glass lift group relative flex min-h-[9rem] flex-col items-center justify-center gap-2 overflow-hidden
+      className={`glass lift group relative flex min-h-[8rem] flex-col items-center justify-center gap-3 overflow-hidden
         rounded-[1.75rem] p-5 text-center ${locked ? "opacity-55 saturate-50" : ""}`}
     >
       <span
@@ -77,52 +77,7 @@ export function Tile({
         {icon ?? emoji}
       </span>
       <span className="text-[1.05rem] font-extrabold leading-tight tracking-[-0.01em]">{label}</span>
-      {sub && <span className="text-sm leading-snug text-ink-2">{sub}</span>}
     </motion.button>
-  );
-}
-
-/* ---------------- World card (home + welcome) ---------------- */
-
-/**
- * A saturated, full-colour card for one learning pathway. Each pathway owns
- * a gradient "world"; the oversized ghost icon and soft highlight give the
- * card depth without any images.
- */
-export function WorldCard({
-  label, sub, icon, gradient, onClick, size = "md", badge
-}: {
-  label: string;
-  sub?: string;
-  icon: React.ReactNode;
-  gradient: string;
-  onClick?: () => void;
-  size?: "md" | "lg";
-  badge?: string;
-}) {
-  const Tag: any = onClick ? motion.button : motion.div;
-  return (
-    <Tag
-      {...(onClick ? { ...press, onClick: () => { sfx.tap(); haptic(); onClick(); }, "aria-label": label + (sub ? ". " + sub : "") } : {})}
-      transition={spring}
-      className={`lift group relative flex w-full flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 text-left text-white
-        shadow-[0_14px_34px_-14px_rgba(23,21,59,.55)] ${size === "lg" ? "min-h-[12.5rem] sm:p-6" : "min-h-[9.5rem]"}`}
-      style={{ background: gradient }}
-    >
-      {/* soft top-left light + big ghost icon for depth */}
-      <span aria-hidden className="pointer-events-none absolute -left-10 -top-16 h-44 w-44 rounded-full bg-white/25 blur-2xl" />
-      <span aria-hidden className="pointer-events-none absolute -bottom-7 -right-5 opacity-20 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110 [&>svg]:h-32 [&>svg]:w-32 [&>svg]:stroke-[1.4]">
-        {icon}
-      </span>
-      <span aria-hidden className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white/22 ring-1 ring-white/40 backdrop-blur-sm [&>svg]:h-6 [&>svg]:w-6 [&>svg]:stroke-[2.4]">
-        {icon}
-      </span>
-      <span className="relative mt-4 block">
-        {badge && <span className="mb-1.5 inline-block rounded-full bg-white/25 px-2.5 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-[0.1em]">{badge}</span>}
-        <span className={`block font-display font-bold leading-[1.05] ${size === "lg" ? "text-[1.7rem]" : "text-[1.3rem]"}`}>{label}</span>
-        {sub && <span className="mt-1 block text-[0.9rem] font-semibold leading-snug text-white/85">{sub}</span>}
-      </span>
-    </Tag>
   );
 }
 
@@ -151,9 +106,7 @@ export function Shell({
           </Btn>
         </div>
       )}
-      <h1 className="text-center text-[2.1rem] leading-[1.08] sm:text-[2.5rem]">{title}</h1>
-      {subtitle && <p className="mx-auto mt-2 mb-6 max-w-xl text-center text-[1.02rem] text-ink-2">{subtitle}</p>}
-      {!subtitle && <div className="mb-6" />}
+      <h1 className="mb-6 text-center text-[2.1rem] leading-[1.08] sm:text-[2.5rem]">{title}</h1>
       {children}
     </motion.div>
   );
