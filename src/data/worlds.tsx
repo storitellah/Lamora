@@ -14,6 +14,8 @@ import type { Screen } from "../lib/store";
 export interface World {
   id: string;
   label: string;
+  /** Short label for compact tiles (home grid); falls back to `label`. */
+  short?: string;
   sub: string;
   screen: Screen;
   icon: React.ReactNode;
@@ -24,8 +26,8 @@ export interface World {
 const g = (a: string, b: string) => `linear-gradient(140deg, ${a} 0%, ${b} 100%)`;
 
 export const WORLDS: World[] = [
-  { id: "reading", label: "Reading & Writing", sub: "Letters, words & stories", screen: { name: "reading" }, icon: <BookOpen />, gradient: g("#7566ff", "#3b2bc2"), group: "learn" },
-  { id: "math", label: "Maths Journey", sub: "Count, add & multiply", screen: { name: "math" }, icon: <Calculator />, gradient: g("#22cfa0", "#078a78"), group: "learn" },
+  { id: "reading", label: "Reading & Writing", short: "Reading", sub: "Letters, words & stories", screen: { name: "reading" }, icon: <BookOpen />, gradient: g("#7566ff", "#3b2bc2"), group: "learn" },
+  { id: "math", label: "Maths Journey", short: "Maths", sub: "Count, add & multiply", screen: { name: "math" }, icon: <Calculator />, gradient: g("#22cfa0", "#078a78"), group: "learn" },
   { id: "workbooks", label: "Workbooks", sub: "Write, trace & colour", screen: { name: "workbooks" }, icon: <NotebookPen />, gradient: g("#ff8a5c", "#f2386f"), group: "learn" },
   { id: "languages", label: "Languages", sub: "Português & Kiswahili", screen: { name: "languages" }, icon: <Languages />, gradient: g("#1cc4b0", "#1c74dd"), group: "learn" },
 
@@ -38,7 +40,7 @@ export const WORLDS: World[] = [
   { id: "trivia", label: "Did You Know?", sub: "World curiosities", screen: { name: "trivia" }, icon: <Globe2 />, gradient: g("#3dbcff", "#2560e6"), group: "play" },
   { id: "games", label: "Play", sub: "Reward games", screen: { name: "games" }, icon: <Gamepad2 />, gradient: g("#ff7a6b", "#dd2f6a"), group: "play" },
 
-  { id: "rewards", label: "My Rewards", sub: "See your progress", screen: { name: "rewards" }, icon: <Trophy />, gradient: g("#ffc83d", "#ff8419"), group: "me" }
+  { id: "rewards", label: "My Rewards", short: "Rewards", sub: "See your progress", screen: { name: "rewards" }, icon: <Trophy />, gradient: g("#ffc83d", "#ff8419"), group: "me" }
 ];
 
 export const GROUPS: { id: World["group"]; title: string; blurb: string }[] = [

@@ -63,12 +63,21 @@ export default function App() {
       {/* Screens remount on name change (key), so each Shell plays its own
           entrance. No AnimatePresence here: exit-waiting on plain
           (non-motion) children can wedge navigation. */}
-      <main id="main" className={`flex-1 ${screen.name === "profiles" ? "" : "pt-4"}`} tabIndex={-1}>
+      {/* The home screen is laid out to fill exactly one viewport (no scroll);
+          every other screen scrolls normally. min-h-0 lets the flex child be
+          shorter than its content so overflow-hidden can take effect. */}
+      <main
+        id="main"
+        className={`flex-1 ${screen.name === "profiles" ? "" : "pt-3 sm:pt-4"} ${
+          screen.name === "home" ? "flex min-h-0 flex-col items-center overflow-hidden" : ""
+        }`}
+        tabIndex={-1}
+      >
         <ScreenView key={screen.name} screen={screen} go={go} />
       </main>
 
-      {/* Footer dedication — visible on the welcome page and home */}
-      {(screen.name === "profiles" || screen.name === "home") && (
+      {/* Footer dedication — welcome page only (home carries its own slim line) */}
+      {screen.name === "profiles" && (
         <footer className="px-5 pb-8 pt-8 text-center">
           <p className="font-display text-lg italic text-ink-2">Made for Luna, Lara, Arica and all their friends.</p>
           <p className="mt-1 text-xs font-semibold text-ink-2/70">No ads · No tracking · Everything stays on this device</p>
